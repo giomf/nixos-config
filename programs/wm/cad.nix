@@ -41,7 +41,6 @@
       programs.claude-code.mcpServers.freecad.command = lib.getExe freecad-mcp;
 
       home.packages = with pkgs; [
-        cura-appimage
         freecad
         # kicad with extra Python packages available to plugins (scipy, shapely).
         # overrideAttrs extends the pythonPath list used by wrapPython, which
