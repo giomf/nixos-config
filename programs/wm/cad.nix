@@ -42,6 +42,7 @@
 
       home.packages = with pkgs; [
         freecad
+        orca-slicer
         # kicad with extra Python packages available to plugins (scipy, shapely).
         # overrideAttrs extends the pythonPath list used by wrapPython, which
         # builds the PYTHONPATH that kicad sets on all its wrapped binaries.
