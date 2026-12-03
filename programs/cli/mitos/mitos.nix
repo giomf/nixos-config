@@ -57,12 +57,12 @@
           # PR packaging, bumped to 0.1.3
           (mitosPkgs.mitos.override {
             mitos-unwrapped = mitosPkgs.mitos-unwrapped.overrideAttrs (old: rec {
-              version = "0.2.0";
+              version = "0.2.1";
               src = old.src.override {
                 tag = "v${version}";
-                hash = "sha256-vOWgeidfRGg4pP/n28wzgJQJKnZa2zNpb+c/PSRWDRw=";
+                hash = "sha256-t2FLmuFm0MNBgxTxoLv6ViYP3o3Oyk5ONI9XwUqH37Q=";
               };
-              cargoHash = "sha256-28bhJr1hJALO+grbpd1zE7lauKlElB3gSsREgFdaurE=";
+              cargoHash = "sha256-iLU+zt9gQXAp5uO/9/dCfE9FtiuAhIdrUgJguZYee7g=";
               # TODO: re-enable; render::tests syntax-timing tests fail in the sandbox since 0.2.0
               doCheck = false;
             });
