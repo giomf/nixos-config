@@ -67,6 +67,7 @@
           git = ./skills/git;
           cpp-review = ./skills/cpp-review;
           ssh = ./skills/ssh;
+          build = ./skills/build;
         };
       };
     };
