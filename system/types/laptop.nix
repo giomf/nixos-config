@@ -91,7 +91,6 @@
       claude-code
       cosmic
       office
-      qlcplus
       social
       terminal
     ];
