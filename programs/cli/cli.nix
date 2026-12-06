@@ -58,6 +58,7 @@
         gh
         git-crypt
         gnupg
+        nix-update
         nixpkgs-review
       ];
     };
