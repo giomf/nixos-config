@@ -15,6 +15,9 @@
         templates
       ];
 
+      # sshd only creates the host key agenix decrypts with, nobody logs in here
+      services.openssh.openFirewall = false;
+
       xdg.portal = {
         config.common.default = "*";
         enable = true;
