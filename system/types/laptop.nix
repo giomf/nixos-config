@@ -42,7 +42,6 @@
       security = {
         # Enable sound
         rtkit.enable = true;
-        sudo.wheelNeedsPassword = false;
       };
 
       services = {
