@@ -3,15 +3,13 @@
   ...
 }:
 {
-  flake.modules.nixos.system-default =
+  flake.modules.nixos.system-base =
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.nixos; [
-        system-minimal
-
-        fonts
         home-manager
         local
+        nix-settings
         ssh
       ];
       # Same CLI tools and fish setup after `sudo -i` / `su`
@@ -25,22 +23,18 @@
       };
     };
 
-  flake.modules.homeManager.system-default =
-    { pkgs, ... }:
+  flake.modules.homeManager.system-base =
+    { config, ... }:
     {
       imports = with inputs.self.modules.homeManager; [
-        system-minimal
-
         cli
         git
-        mitos
         shell
         ssh
       ];
 
-      home.packages = with pkgs; [
-        usbutils
-        pciutils
-      ];
+      home.stateVersion = "23.05";
+      home.homeDirectory = "/home/${config.home.username}";
+      programs.home-manager.enable = true;
     };
 }

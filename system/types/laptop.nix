@@ -7,9 +7,10 @@
     { pkgs, lib, ... }:
     {
       imports = with inputs.self.modules.nixos; [
-        system-default
+        system-base
 
         cosmic
+        fonts
         steam
         stylix
         templates
@@ -86,12 +87,14 @@
 
   flake.modules.homeManager.system-laptop = {
     imports = with inputs.self.modules.homeManager; [
-      system-default
+      system-base
 
       browsers
       cad
       claude-code
+      cli-extra
       cosmic
+      mitos
       office
       social
       terminal
