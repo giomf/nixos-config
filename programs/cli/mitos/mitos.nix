@@ -54,19 +54,7 @@
           # nix language server and formatter
           nil
           nixfmt
-          # PR packaging, bumped to 0.1.3
-          (mitosPkgs.mitos.override {
-            mitos-unwrapped = mitosPkgs.mitos-unwrapped.overrideAttrs (old: rec {
-              version = "0.3.0";
-              src = old.src.override {
-                tag = "v${version}";
-                hash = "sha256-y4U1ctWcIDrqzS3l7+vVDhI9v43vfFJmuDMcBjJaVxQ=";
-              };
-              cargoHash = "sha256-wy7K7q+kiMBJlQu7oM61MEms+xI+w/Ef3g6G/iCfl+Q=";
-              # TODO: re-enable; render::tests syntax-timing tests fail in the sandbox since 0.2.0
-              doCheck = false;
-            });
-          })
+          mitosPkgs.mitos
         ];
 
       xdg.configFile = {
