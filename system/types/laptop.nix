@@ -78,6 +78,15 @@
       };
 
       hardware = {
+        printers.ensurePrinters = [
+          {
+            name = "Brother_HL-2035";
+            # HL-2035 reports itself as "HL-2030 series"; check with `lpinfo -v` when plugged in
+            deviceUri = "usb://Brother/HL-2030%20series";
+            model = "drv:///brlaser.drv/br2030.ppd";
+            ppdOptions.PageSize = "A4";
+          }
+        ];
         bluetooth = {
           enable = true;
           powerOnBoot = lib.mkDefault false;
