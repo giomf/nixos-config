@@ -55,7 +55,11 @@
         enable = true;
         profiles.guif = {
           isDefault = true;
-          settings."toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+          settings = {
+            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+            # de-DE comes from the dictionary add-on installed in the profile, en-US ships with Thunderbird
+            "spellchecker.dictionary" = "de-DE,en-US";
+          };
           # TEMPORARY: once https://github.com/nix-community/stylix/pull/2529 (stylix thunderbird target) is merged,
           # drop stylixColors, userChrome, userContent and the stylesheets setting here and enable
           # stylix.targets.thunderbird (profileNames = [ "guif" ]) in stylix.nix instead.
