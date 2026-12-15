@@ -69,6 +69,7 @@
           rust-review = ./skills/rust-review;
           ssh = ./skills/ssh;
           build = ./skills/build;
+          comment = ./skills/comment;
         };
       };
     };
