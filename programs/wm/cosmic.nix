@@ -92,6 +92,28 @@
           first_day_of_week = 0;
         };
 
+        configFile."com.system76.CosmicBackground.Dark" = {
+          version = 1;
+          entries = {
+            same-on-all = true;
+            all = {
+              output = "all";
+              source = mkRON "enum" {
+                variant = "Path";
+                value = [
+                  "${pkgs.cosmic-theme-bundles}/share/backgrounds/cosmic/system76-still-peaks-dark.png"
+                ];
+              };
+              filter_by_theme = false;
+              rotation_frequency = 3600;
+              transition_duration = 500;
+              filter_method = mkRON "enum" "Lanczos";
+              scaling_mode = mkRON "enum" "Zoom";
+              sampling_method = mkRON "enum" "Alphanumeric";
+            };
+          };
+        };
+
         appearance = {
           theme.mode = "dark";
           theme.dark = {
@@ -105,6 +127,12 @@
             destructive = mkRON "optional" (rgb "base08");
             warning = mkRON "optional" (rgb "base09");
             success = mkRON "optional" (rgb "base0B");
+            frosted = mkRON "enum" "Medium";
+            frosted_windows = true;
+            frosted_panel = true;
+            frosted_applets = true;
+            frosted_system_interface = true;
+            frosted_maximized_apps = false;
             corner_radii = {
               radius_0 = mkRON "tuple" [
                 0.0
@@ -244,6 +272,7 @@
             opacity = 1.0;
             output = mkRON "enum" "All";
             margin = 4;
+            padding_override = mkRON "optional" 4;
             plugins_center = mkRON "optional" [
               "com.system76.CosmicAppletStatusArea"
             ];
