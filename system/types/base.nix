@@ -12,8 +12,6 @@
         nix-settings
         ssh
       ];
-      # TERM=xterm-rio over ssh, else ncurses apps like nano refuse to start
-      environment.systemPackages = [ pkgs.rio.terminfo ];
       # Same CLI tools and fish setup after `sudo -i` / `su`
       users.users.root.shell = pkgs.fish;
       home-manager.users.root = {

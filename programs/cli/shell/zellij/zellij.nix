@@ -7,7 +7,7 @@
     };
     xdg = {
       enable = true;
-      configFile."zellij/config.kdl".source = ./config.kdl;
+      configFile."zellij/config.kdl".text = builtins.readFile ./config.kdl;
       configFile."zellij/layouts/default.kdl".source = ./layout.kdl;
     };
   };

@@ -206,7 +206,7 @@
           {
             action = mkRON "enum" {
               value = [
-                "rio -e zellij attach -c TERMINAL"
+                "zellij terminal -c TERMINAL"
               ];
               variant = "Spawn";
             };
@@ -216,7 +216,7 @@
           {
             action = mkRON "enum" {
               value = [
-                "rio -e yazi"
+                "zellij --config ${config.xdg.configHome}/zellij/single.kdl terminal --standalone -e yazi"
               ];
               variant = "Spawn";
             };
@@ -253,7 +253,7 @@
         systemActions = mkRON "map" [
           {
             key = mkRON "enum" "Terminal";
-            value = "rio";
+            value = "zellij terminal";
           }
           {
             key = mkRON "enum" "Launcher";

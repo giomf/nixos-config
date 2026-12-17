@@ -18,9 +18,9 @@
         polarity = "dark";
         base16Scheme = "${pkgs.base16-schemes}/share/themes/precious-dark-eleven.yaml";
         fonts = {
-          # rio ignores fontconfig, so it needs the name here; installed and set as system default in font.nix
+          # Installed and set as system default in font.nix
           monospace.name = "FiraCode Nerd Font Mono";
-          # Points; rio gets pt * 4/3 px, so this is rio's old size 15
+          # Points, 15 px at 96 dpi
           sizes.terminal = 11.25;
         };
       };
@@ -46,7 +46,6 @@
                   base0D-rgb-b = base0A-rgb-b;
                 };
               };
-              rio.enable = true;
               yazi.enable = true;
             };
           }
