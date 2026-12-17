@@ -27,7 +27,7 @@
 
       home-manager.sharedModules = [
         (
-          { config, ... }:
+          { config, lib, ... }:
           {
             stylix.targets = {
               bat.enable = true;
@@ -46,7 +46,16 @@
                   base0D-rgb-b = base0A-rgb-b;
                 };
               };
+              lazygit.enable = true;
               yazi.enable = true;
+            };
+
+            # All accents are equally bright, so highlights need a dark background
+            programs.lazygit.settings.gui.theme = with config.lib.stylix.colors.withHashtag; {
+              selectedLineBgColor = lib.mkForce [ base02 ];
+              cherryPickedCommitFgColor = lib.mkForce [ base0C ];
+              markedBaseCommitBgColor = [ base02 ];
+              markedBaseCommitFgColor = [ base0A ];
             };
           }
         )
