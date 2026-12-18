@@ -105,6 +105,7 @@
       cosmic
       mitos
       office
+      rustel
       social
       terminal
     ];
