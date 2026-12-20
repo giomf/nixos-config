@@ -65,6 +65,12 @@
         # Not needed for fw13: https://community.frame.work/t/guide-fw13-ryzen-power-management/42988
         # auto-cpufreq.enale = true:
         upower.enable = true;
+        # Caches DNS answers, so bursts of identical lookups do not hit the Pi-hole rate limit
+        resolved = {
+          enable = true;
+          # Avahi already answers mDNS, two responders on port 5353 clash
+          settings.Resolve.MulticastDNS = false;
+        };
 
         avahi = {
           enable = true;
