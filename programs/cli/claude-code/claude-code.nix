@@ -19,13 +19,16 @@
     {
       programs.claude-code = {
         enable = true;
-        # Node on claude's PATH only, for plugin hooks
+        # Only on claude's PATH: node for plugin hooks; jq/python3 as fallback
+        # (suffix, so a project devshell's python wins)
         package = pkgs.symlinkJoin {
           name = "claude-code-${pkgs.claude-code.version}";
           paths = [ pkgs.claude-code ];
           nativeBuildInputs = [ pkgs.makeWrapper ];
           postBuild = ''
-            wrapProgram $out/bin/claude --prefix PATH : ${lib.makeBinPath [ pkgs.nodejs-slim ]}
+            wrapProgram $out/bin/claude \
+              --prefix PATH : ${lib.makeBinPath [ pkgs.nodejs-slim ]} \
+              --suffix PATH : ${lib.makeBinPath [ pkgs.jq pkgs.python3 ]}
           '';
           inherit (pkgs.claude-code) meta;
         };
