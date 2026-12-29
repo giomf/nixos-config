@@ -18,6 +18,13 @@
       services.desktopManager.cosmic.showExcludedPkgsWarning = false;
       # Allow wayland support in all chrome and most electron apps
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
+      # cosmic-manager's cosmic-ctl unit tests can't find the binary with Rust >= 1.100.
+      # shortcut: drop once https://github.com/cosmic-utils/cosmic-ctl/issues/15 is fixed.
+      nixpkgs.overlays = [
+        (final: prev: {
+          cosmic-ext-ctl = prev.cosmic-ext-ctl.overrideAttrs { doCheck = false; };
+        })
+      ];
       environment.cosmic.excludePackages = with pkgs; [
         cosmic-edit
         cosmic-initial-setup
