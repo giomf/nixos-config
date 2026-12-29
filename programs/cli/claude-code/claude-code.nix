@@ -5,6 +5,10 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    ponytail = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
   };
 
   flake.modules.homeManager.claude-code =
@@ -38,14 +42,6 @@
           # lobaro marketplace itself comes from the org's managed settings
           enabledPlugins = {
             "lobaro-firmware@lobaro" = true;
-            # Marketplace install, not programs.claude-code.plugins: that links per
-            # file and Claude Code rejects hooks resolving outside the plugin dir.
-            # WORKAROUND(https://github.com/nix-community/home-manager/issues/9906): use plugins once fixed
-            "ponytail@ponytail" = true;
-          };
-          extraKnownMarketplaces.ponytail.source = {
-            source = "github";
-            repo = "DietrichGebert/ponytail";
           };
           # No Co-Authored-By / "Generated with Claude Code" lines
           attribution = {
@@ -74,6 +70,7 @@
           build = ./skills/build;
           comment = ./skills/comment;
         };
+        plugins.ponytail = inputs.ponytail;
       };
     };
 }
