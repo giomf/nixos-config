@@ -46,7 +46,7 @@
       };
 
       services = {
-        # Needed for https://github.com/github/copilot-cli/issues/3392
+        # WORKAROUND(https://github.com/github/copilot-cli/issues/3392): drop once fixed
         envfs.enable = true;
         printing = {
           enable = true;

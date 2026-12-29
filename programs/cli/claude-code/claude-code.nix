@@ -40,7 +40,7 @@
             "lobaro-firmware@lobaro" = true;
             # Marketplace install, not programs.claude-code.plugins: that links per
             # file and Claude Code rejects hooks resolving outside the plugin dir.
-            # https://github.com/nix-community/home-manager/issues/9906
+            # WORKAROUND(https://github.com/nix-community/home-manager/issues/9906): use plugins once fixed
             "ponytail@ponytail" = true;
           };
           extraKnownMarketplaces.ponytail.source = {

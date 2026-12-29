@@ -60,7 +60,7 @@
             # de-DE comes from the dictionary add-on installed in the profile, en-US ships with Thunderbird
             "spellchecker.dictionary" = "de-DE,en-US";
           };
-          # TEMPORARY: once https://github.com/nix-community/stylix/pull/2529 (stylix thunderbird target) is merged,
+          # WORKAROUND(https://github.com/nix-community/stylix/pull/2529): once the stylix thunderbird target is merged,
           # drop stylixColors, userChrome, userContent and the stylesheets setting here and enable
           # stylix.targets.thunderbird (profileNames = [ "guif" ]) in stylix.nix instead.
           # Stylix colors for the Thunderbird UI, like cosmic.nix does for COSMIC. userChrome covers the window

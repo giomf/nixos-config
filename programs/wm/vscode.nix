@@ -42,7 +42,7 @@
           "editor.minimap.enabled" = false;
           "[nix]"."editor.tabSize" = 4;
           "nixEnvSelector.nixFile" = "\${workspaceRoot}/shell.nix";
-          # Workaround for: https://github.com/NixOS/nixpkgs/issues/246509
+          # WORKAROUND(https://github.com/NixOS/nixpkgs/issues/246509): drop once fixed
           "window.titleBarStyle" = "custom";
           "typst-lsp.experimentalFormatterMode" = "on";
           "files.insertFinalNewline" = true;
