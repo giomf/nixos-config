@@ -24,6 +24,7 @@
         boot.zfs.extraPools = cfg.pools;
         services.zfs.autoScrub.enable = true;
         services.zfs.autoScrub.interval = "monthly";
+        systemd.services.zfs-scrub.restartIfChanged = false;
       };
     };
 }
